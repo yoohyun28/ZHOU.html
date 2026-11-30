@@ -10,10 +10,10 @@
 const WEBSITE_CONFIG = {
   // 개인 소개 정보 (사용자 승인 전에는 플레이스홀더 유지)
   author: {
-    name: "[ZHOU YUXUAN]",
-    major: "[한림대학교 경영학과]",
-    role: "데이터 분석 및 AI 공급망 모델링",
-    bio: "데이터 분석과 머신러닝, 생성형 AI 도구를 융합하여 유통·물류 분야의 현실적인 비즈니스 문제를 해결하는 데이터 사이언스 포트폴리오입니다.",
+    name: "ZHOU YUXUAN",
+    major: "한림대학교 경영학과",
+    role: "AI 기반 데이터 분석 및 스마트워크 PBL 연구자",
+    bio: "생성형 AI와 머신러닝을 활용하여 신선식품 수요 예측 및 스마트 발주 최적화 문제를 분석한 PBL 프로젝트입니다. 데이터 분석부터 경영 개선 전략 수립, 보고서 작성, 웹 포트폴리오 제작까지의 과정을 담았습니다.",
     email: "", // 공개 동의 시 이메일 기재 (예: user@example.com)
     github: "", // 예: https://github.com/username
     showPrivateInfo: false
