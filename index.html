@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI 기반 신선식품 수요 예측 및 스마트 발주 최적화 · P4 포트폴리오</title>
-  <meta name="description" content="AI 머신러닝 수요 예측과 Newsvendor 모델, 유통기한별 동적 할인 전략을 결합한 신선식품 폐기율 감축 및 발주 최적화 포트폴리오 웹사이트입니다.">
+  <meta name="description" content="교수자 제공 가상 데이터로 HistGBM 수요 예측, SKU별 Newsvendor 권장 발주량, 단일기간 모의평가 및 동적 할인 가정을 설명하는 P4 웹 포트폴리오입니다.">
   
   <!-- Pretendard 폰트 (웹 폰트 CDN 및 로컬 폴백 지원) -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -71,9 +71,9 @@
           <h2 class="hero-subtitle">유통기한별 동적 할인 전략을 중심으로</h2>
 
           <p class="hero-desc">
-            과거 실측 폐기율 9.79%와 12.52억 원의 경제적 손실을 극복하기 위해, 
+            가상 기업 데이터의 폐기율 9.79%와 경제적 손실 약 12.52억 원을 분석하고, 
             HistGradientBoosting 기반의 AI 수요 예측과 Newsvendor 발주 최적화, 
-            그리고 유통기한별 동적 할인 PoC를 결합한 차세대 물류 공급망 솔루션입니다.
+            그리고 유통기한별 동적 할인 PoC를 검토한 데이터 기반 PBL 연구입니다.
           </p>
 
           <div class="hero-actions">
@@ -286,7 +286,7 @@
         <span class="section-tag">DATA FINDINGS & METRICS</span>
         <h2 class="section-title">핵심 분석 결과 및 데이터 갤러리</h2>
         <p class="section-subtitle">
-          실측 데이터 관측 결과부터 AI 예측 오차 개선, 그리고 단일기간 시뮬레이션의 성과와 한계(품절 증가)를 투명하게 공개합니다.
+          교수자 제공 가상 데이터의 현황, 6월 테스트 예측 오차와 단일기간 시뮬레이션 결과를 구분해 보여 줍니다.
         </p>
       </div>
 
@@ -295,17 +295,17 @@
         <!-- 1. 과거 폐기율 -->
         <div class="kpi-card">
           <div class="kpi-card-header">
-            <span class="kpi-label">과거 실측 폐기율</span>
+            <span class="kpi-label">가상 데이터 폐기율</span>
             <span class="badge badge-obs">관측 데이터</span>
           </div>
           <div class="kpi-value">9.79%</div>
-          <p class="kpi-desc">2개 물류센터 30개 SKU의 1~6월 과거 실측 평균치. 유통기한 1~3일 품목에서 폐기 집중 발생.</p>
+          <p class="kpi-desc">2개 물류센터 30개 SKU의 1~6월 가상 운영 데이터의 전체 기간 수치. 카테고리별 차이는 그림 01에서 확인.</p>
         </div>
 
         <!-- 2. 과거 품절률 -->
         <div class="kpi-card">
           <div class="kpi-card-header">
-            <span class="kpi-label">과거 실측 품절률</span>
+            <span class="kpi-label">가상 데이터 품절률</span>
             <span class="badge badge-obs">관측 데이터</span>
           </div>
           <div class="kpi-value">2.38%</div>
@@ -325,11 +325,11 @@
         <!-- 4. 예측 모델 WAPE 개선 -->
         <div class="kpi-card">
           <div class="kpi-card-header">
-            <span class="kpi-label">AI 예측 정밀도 (6월 WAPE)</span>
+            <span class="kpi-label">AI 예측 오차 (6월 WAPE)</span>
             <span class="badge badge-sim">6월 테스트</span>
           </div>
           <div class="kpi-value positive">18.66% → 12.75%</div>
-          <p class="kpi-desc">기존 시스템 대비 오차 <strong>5.91%p 대폭 개선</strong> (기온 변수 제외 HistGradientBoosting 모델 채택).</p>
+          <p class="kpi-desc">기존 시스템 대비 오차 <strong>5.91%p 감소</strong> (기온 변수 제외 HistGradientBoosting 모델 채택).</p>
         </div>
 
         <!-- 5. 정책 B 모의 성과 -->
@@ -350,7 +350,7 @@
           </div>
           <div class="kpi-value alert">+14.7% 증가</div>
           <p class="kpi-desc">
-            <strong>상충관계(Trade-off) 발생:</strong> 잔량 감소의 반작용으로 품절이 증가하여, 품절률 상한을 제약조건으로 두는 보완 모델 필요성 입증.
+            <strong>상충관계(Trade-off) 발생:</strong> 잔량 감소의 반작용으로 품절이 증가하여, 품절률 상한을 제약조건으로 두는 보완 모델의 필요성을 보여 줌.
           </p>
         </div>
       </div>
@@ -380,7 +380,7 @@
         <span class="section-tag">SOLUTION STRATEGY & PIPELINE</span>
         <h2 class="section-title">AI 스마트 발주 및 동적 할인 최적화 프레임워크</h2>
         <p class="section-subtitle">
-          정확한 수요 예측부터 비용 기반 발주량 결정, 유통기한별 동적 할인, 그리고 서비스 수준 관리까지 단계별 유기적 연결 구조를 구축했습니다.
+          가상 기업의 기존 일괄 12% 가산 발주를 기준으로, 새로운 예측값과 SKU별 비용을 사용해 구체적인 권장 수량을 계산했습니다. 발주·할인·품절 제한이 모두 실제 운영된 것은 아닙니다.
         </p>
       </div>
 
@@ -427,6 +427,81 @@
         </div>
       </div>
 
+
+      <!-- 발표 핵심: 입력 → 계산 규칙 → 구체적 출력 → 평가. 자료: 최종 보고서 제5~8장 -->
+      <div class="decision-explainer" id="decision-explainer" aria-labelledby="decision-explainer-heading">
+        <div class="decision-explainer-head">
+          <span class="decision-eyebrow">실제 계산 구조 · 보고서 제5~7장</span>
+          <h3 id="decision-explainer-heading">그래서, 이 연구는 어떤 발주 결정을 바꿨을까요?</h3>
+          <p>막연히 '잘 팔리는 상품을 많이 주문'하는 것이 아닙니다. <strong>각 센터·SKU·날짜마다 추천 발주 수량을 계산</strong>하고, 6월 수요에 적용했을 때의 결과를 비교했습니다.</p>
+        </div>
+        <div class="decision-steps">
+          <article class="decision-step">
+            <span class="decision-index">STEP 01 · 입력</span>
+            <h4>어떤 데이터를 넣었나요?</h4>
+            <p>센터·SKU, 요일·월·프로모션·명절 여부, 전일·7일 전 수요, 직전 7일·14일 수요 평균을 사용했습니다. SKU별 <strong>판매가와 원가</strong>는 다음 발주 계산에 씁니다.</p>
+            <p class="decision-foot">교수자 제공 가상 데이터 10,860행(2개 센터 × 30개 SKU × 181일) · 실제 기업 데이터가 아님</p>
+          </article>
+          <article class="decision-step">
+            <span class="decision-index">STEP 02 · 수요 예측</span>
+            <h4>HistGBM은 무엇을 계산하나요?</h4>
+            <p>여러 결정나무가 이전 예측의 오차를 순서대로 보완하는 머신러닝 회귀모형입니다. <strong>센터별·SKU별 하루 예상 수요(개)</strong>를 출력합니다. 최종 선택 모델은 기온 변수를 제외한 HistGBM입니다.</p>
+            <p class="decision-foot">1~4월 학습 → 5월 검증·모델 선택 → 6월 테스트. WAPE = |예측−실제| 합계 ÷ 실제 수요 합계 × 100. 기존 18.66%, 선택 모델 12.75% (낮을수록 좋음).</p>
+          </article>
+          <article class="decision-step">
+            <span class="decision-index">STEP 03 · 발주량 계산</span>
+            <h4>예측값을 왜 그대로 주문하지 않나요?</h4>
+            <p>상품마다 <strong>남았을 때의 비용(원가)</strong>과 <strong>모자랐을 때의 손실(놓친 마진)</strong>이 다릅니다. Newsvendor의 임계비율을 구해, 5월 검증 구간에서 확인된 SKU별 예측 오차 분포의 분위수로 수량을 보정했습니다.</p>
+            <p class="decision-formula">임계비율 = (판매가 − 원가) ÷ 판매가</p>
+            <p class="decision-formula">권장 발주량 = max(0, 올림[AI 예측 수요 + SKU별 오차 보정치])</p>
+          </article>
+          <article class="decision-step">
+            <span class="decision-index">STEP 04 · 구체적 출력</span>
+            <h4>결국 무엇을 제공하나요?</h4>
+            <p><strong>해당 날짜·물류센터·SKU의 권장 발주량(개)</strong>입니다. 단순히 '늘리기/줄이기'를 말하는 것이 아니라, 개별 상품의 비용과 검증 오차를 이용해 수량을 산정합니다.</p>
+            <p class="decision-foot">그림 08은 FC_이천의 SKU001에 대해 6월 일별 기존 발주량과 권장 발주량을 비교한 실제 보고서 결과입니다.</p>
+          </article>
+        </div>
+        <div class="decision-case">
+          <div class="decision-case-title">
+            <h4>실제 보고서 예시 · SKU001 (채소)</h4>
+            <span class="badge badge-obs">최종 보고서 6.2~6.3절</span>
+          </div>
+          <div class="decision-case-grid">
+            <div><span>판매가</span><strong>2,940원</strong></div>
+            <div><span>원가 (남는 비용)</span><strong>1,825원</strong></div>
+            <div><span>마진 (품절 시 놓치는 이익)</span><strong>1,115원</strong></div>
+            <div><span>임계비율</span><strong>1,115 ÷ 2,940 ≈ 0.379</strong></div>
+          </div>
+          <p>SKU001은 5월 검증 잔차의 0.379 분위수에서 <strong>보정치가 0개</strong>로 계산되었습니다. 따라서 이 SKU의 6월 권장 발주량은 <strong>그날의 AI 예측값을 올림한 수량</strong>입니다. 다른 SKU는 비용과 오차 분포가 달라 보정치도 달라질 수 있습니다.</p>
+          <p class="decision-foot">※ 일별 예측 수량을 임의로 만들지 않았습니다. 실제 일별 결과는 웹사이트 그림 08, 집계 결과는 아래 표와 최종 보고서 표 10에서 확인할 수 있습니다.</p>
+        </div>
+        <div class="decision-results">
+          <h4>실제로 계산된 6월 발주량은 어떻게 달라졌나요?</h4>
+          <p>최종 보고서 표 10의 <strong>기존 발주량과 AI + Newsvendor 권장 발주량</strong>입니다. 단위는 개입니다.</p>
+          <div class="decision-table-wrap">
+            <table class="decision-table">
+              <thead><tr><th scope="col">상품군</th><th scope="col">기존 발주</th><th scope="col">권장 발주</th><th scope="col">차이</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">간편식</th><td>59,047</td><td>59,577</td><td class="decision-up">+0.9%</td></tr>
+                <tr><th scope="row">과일</th><td>75,015</td><td>75,676</td><td class="decision-up">+0.9%</td></tr>
+                <tr><th scope="row">수산</th><td>51,955</td><td>44,836</td><td class="decision-down">−13.7%</td></tr>
+                <tr><th scope="row">유제품</th><td>50,988</td><td>42,508</td><td class="decision-down">−16.6%</td></tr>
+                <tr><th scope="row">정육</th><td>66,205</td><td>57,464</td><td class="decision-down">−13.2%</td></tr>
+                <tr><th scope="row">채소</th><td>58,893</td><td>51,592</td><td class="decision-down">−12.4%</td></tr>
+                <tr class="decision-total"><th scope="row">전체</th><td>362,103</td><td>331,653</td><td>−8.4%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="decision-foot">단순히 모든 품목을 똑같이 줄인 것이 아닙니다. 카테고리별 집계이며, 실제 추천 규칙은 센터·SKU·날짜 수준에서 계산했습니다.</p>
+        </div>
+        <div class="decision-caveat">
+          <h4>이렇게 바꿨을 때 정말 좋아졌나요? · 6월 단일기간 모의평가</h4>
+          <p>기존 발주 대비 <strong>미판매 잔량 42,004개 → 15,276개(−63.6%)</strong>, <strong>모의 순이익 +15.24%</strong>였습니다. 그러나 <strong>품절 수량 25,396개 → 29,118개(+14.7%)</strong>로 증가했습니다.</p>
+          <p><strong>해석의 한계:</strong> 이 수치는 교수자 제공 가상 데이터에 과거 수요를 대입한 단일기간 시뮬레이션입니다. 미판매 잔량은 실제 폐기량과 같지 않습니다. 할인 정책과 품절 제약 전략도 실운영에서 검증되지 않았습니다. 단순한 경험 규칙과의 추가 비교도 필요합니다.</p>
+        </div>
+      </div>
+
       <!-- 4개 핵심 전략 카드 -->
       <div class="strategy-cards-grid">
         <!-- 1. AI 머신러닝 수요 예측 -->
@@ -439,7 +514,7 @@
               기존 시스템의 6월 테스트 WAPE 18.66%를 선택 모델 12.75%로 낮췄으며, 전반적인 예측 과소 편향을 완화했습니다.
             </p>
             <div class="strategy-card-note">
-              <strong>핵심 성과:</strong> 6월 테스트 기간 기준 예측 오차 5.91%p 감축 및 요일 피크 정밀 추종
+              <strong>핵심 성과:</strong> 6월 테스트 기간 기준 예측 오차 5.91%p 감소(기존 18.66% → 모델 12.75%)
             </div>
           </div>
         </div>
@@ -451,7 +526,7 @@
             <h4>SKU별 Newsvendor 최적 발주 <span class="badge badge-sim">단일기간 시뮬레이션</span></h4>
             <p>
               품목별 판매마진(부족비용 Cu)과 폐기원가(과잉비용 Co)를 기반으로 임계확률(Critical Fractile = Cu / (Cu + Co))을 계산하고, 
-              검증 구간의 잔차 분포를 결합하여 수익을 극대화하는 최적 안전재고 발주량을 산출했습니다.
+              검증 구간의 잔차 분포를 결합하여 SKU별 권장 발주량을 산출했습니다(품절률 상한 제약은 아직 적용하지 않음).
             </p>
             <div class="strategy-card-note">
               <strong>모의 성과:</strong> 단일기간 모의평가에서 미판매 잔량 63.6% 축소 및 모의 순이익 15.24% 증가
