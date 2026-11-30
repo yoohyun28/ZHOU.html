@@ -104,7 +104,7 @@
         <div class="hero-visual">
           <div class="cover-card">
             <div class="cover-image-wrapper">
-              <img src="./assets/images/report-cover.png" alt="P4 최종 보고서 공식 표지" loading="eager" onerror="this.src='./images/封面表格学号更新至20238004.png'; this.onerror=null;">
+              <img src="./assets/images/report-cover.png" alt="P4 최종 보고서 공식 표지" loading="eager" onerror="this.onerror=null;">
               <div class="cover-overlay-badge">공식 최종 보고서</div>
             </div>
             <div class="cover-card-footer">
@@ -435,8 +435,8 @@
           <div class="strategy-card-body">
             <h4>AI 머신러닝 수요 예측 모델링 <span class="badge badge-sim">모델 검증 완료</span></h4>
             <p>
-              요일성, 공휴일, 프로모션 유무, 그리고 과거 7일·14일·28일 롤링 수요 통계량을 시계열 누수 없이 학습했습니다. 
-              기존 단순 가산 규칙(+12%)의 고질적인 상시 과잉 예측 편향을 해소하고 WAPE를 12.75%로 낮췄습니다.
+              요일성, 명절·프로모션 여부와 과거 수요의 시차(전일·7일 전), 직전 7일·14일 이동평균을 이용했습니다. 
+              기존 시스템의 6월 테스트 WAPE 18.66%를 선택 모델 12.75%로 낮췄으며, 전반적인 예측 과소 편향을 완화했습니다.
             </p>
             <div class="strategy-card-note">
               <strong>핵심 성과:</strong> 6월 테스트 기간 기준 예측 오차 5.91%p 감축 및 요일 피크 정밀 추종
@@ -465,11 +465,11 @@
           <div class="strategy-card-body">
             <h4>유통기한별 동적 할인 알고리즘 <span class="badge badge-poc">가정 기반 PoC</span></h4>
             <p>
-              발주 최적화 후에도 남는 재고를 위해, 잔여 유통기한에 따라 D-2일 15%, D-1일 30%, 당일 50%의 단계별 가격 인하를 적용하는 PoC를 설계했습니다. 
+              발주 최적화 후에도 남는 재고를 위해, 잔여 유통기한에 따라 D-2일 경보, D-1일 20% 할인, 당일 판매 종료 전 35% 할인을 제안했습니다. 
               가격 민감도에 따른 구매 전환율을 가정한 민감도 시뮬레이션을 수행했습니다.
             </p>
             <div class="strategy-card-note">
-              <strong>PoC 시사점:</strong> 폐기 직전 잔량을 40~60% 추가 소진하여 잔존 원가 회수 가능성 확인 (실제 운영 전 현장 데이터 검증 필요)
+              <strong>PoC 시사점:</strong> 할인율 20%·35%와 가정 전환율 25%·50%·75%를 적용한 민감도 분석에서 정책 B 대비 모의 이익 +2.02~7.46% (실제 성과 미검증)
             </div>
           </div>
         </div>
@@ -484,7 +484,7 @@
               이를 해결하기 위해 서비스 수준(품절률) 상한선을 제약조건으로 부과하는 '제약형 Newsvendor 최적화'를 차기 보완 과제로 제안합니다.
             </p>
             <div class="strategy-card-note">
-              <strong>상충관계 대응:</strong> 핵심 SKU의 품절률을 2% 이하로 강제 제한하면서 폐기를 최소화하는 다목적 최적화 방향 제시
+              <strong>상충관계 대응:</strong> 카테고리별 품절률 상한을 현장 기준에 따라 설정하고 이익과 서비스 수준을 함께 관리하는 개선 방향 제시 (효과 미검증)
             </div>
           </div>
         </div>
@@ -509,7 +509,7 @@
         <div class="ebook-header-bar">
           <div class="ebook-title-box">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16A6A1" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            <h3>P4 최종 보고서 전자책 (25페이지 완본)</h3>
+            <h3>P4 최종 보고서 전자책 (33페이지)</h3>
             <span class="badge badge-poc" id="ebookStatusBadge">온라인 URL 대기중 (플레이스홀더)</span>
           </div>
 
@@ -524,7 +524,7 @@
             </button>
             <a href="./assets/reports/P4_final_report.pdf" class="btn btn-primary btn-sm btn-download-pdf" download>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              PDF 원본 다운로드 (2.0MB)
+              PDF 원본 다운로드
             </a>
           </div>
         </div>
@@ -572,7 +572,7 @@
 
         <div class="ebook-footer-info">
           <div>
-            <strong>제공 원본:</strong> <code>P4_신선식품_수요예측_발주최적화_최종보고서_최종.pdf</code> (25페이지, 약 2.0MB)
+            <strong>제공 원본:</strong> <code>P4_신선식품_수요예측_발주최적화_최종보고서_최종.pdf</code> (33페이지, 약 1.7MB)
           </div>
           <div>인터넷 차단 강의실에서는 로컬 PDF 뷰어로 즉시 시연 가능합니다.</div>
         </div>
@@ -663,14 +663,14 @@
           <div class="qa-item">
             <div class="qa-item-title">1. 시계열 데이터 누수(Data Leakage) 원천 차단</div>
             <div class="qa-item-desc">
-              예측 대상 시점 이후의 데이터가 피처에 포함되지 않도록 과거 7일·14일·28일 롤링 윈도우와 시차 변수(Lag)만을 엄격히 분리하여 모델에 공급했습니다.
+              예측 대상일의 수요가 입력에 섞이지 않도록 전일·7일 전 시차 변수와 직전 7일·14일 이동평균에 shift를 적용했습니다. 단, 실제 발주 시점에 직전 수요가 확인된다는 가정이 필요합니다.
             </div>
           </div>
 
           <div class="qa-item">
             <div class="qa-item-title">2. 기온 변수 영향도 실험 및 최종 모델 확정</div>
             <div class="qa-item-desc">
-              실험 결과 가상 데이터 내 기온 변수는 예측 노이즈를 유발함을 확인(WAPE 상승). 기온을 제외한 HistGradientBoosting 모델을 채택하여 6월 WAPE 12.75%를 확보했습니다.
+              5월 검증 WAPE는 기온 제외 모델 12.05%, 기온 포함 모델 12.24%였습니다. 검증 차이 0.19%p를 기준으로 기온 제외 HistGradientBoosting 모델을 선택했으며, 6월 테스트 WAPE는 12.75%였습니다. 이 결과만으로 기온이 불필요하다고 단정하지 않습니다.
             </div>
           </div>
 
