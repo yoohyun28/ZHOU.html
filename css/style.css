@@ -1810,3 +1810,41 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* ======================================================================
+   P4 검증 가능한 발주 의사결정 설명 (2026-11-30 추가)
+   ====================================================================== */
+.decision-explainer { margin: 32px 0 40px; padding: clamp(18px, 3vw, 32px); background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.decision-explainer-head { margin-bottom: 22px; }
+.decision-eyebrow { display: inline-block; padding: 4px 9px; color: #086963; background: #e8f8f6; font-size: .77rem; font-weight: 750; border-radius: 6px; margin-bottom: 12px; }
+.decision-explainer h3 { color: var(--primary-navy); font-size: clamp(1.25rem, 2vw, 1.7rem); line-height: 1.4; margin-bottom: 10px; }
+.decision-explainer h4 { color: var(--primary-navy); font-size: 1.03rem; line-height: 1.4; margin-bottom: 10px; }
+.decision-explainer p { color: var(--text-secondary); margin: 0 0 8px; line-height: 1.7; }
+.decision-explainer strong { color: var(--dark-navy); }
+.decision-steps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.decision-step { padding: 20px; background: #f7fafc; border: 1px solid var(--border-color); border-radius: 12px; min-width: 0; }
+.decision-index { display: block; color: #0d807c; font-weight: 800; font-size: .77rem; letter-spacing: .03em; margin-bottom: 8px; }
+.decision-explainer .decision-foot { color: #64748b; font-size: .82rem; line-height: 1.65; margin-top: 11px; }
+.decision-formula { padding: 8px 12px; background: #edf7f7; color: #155e63 !important; border-left: 3px solid var(--accent-teal); border-radius: 6px; font-weight: 700; overflow-wrap: anywhere; }
+.decision-case, .decision-results, .decision-caveat { margin-top: 16px; padding: 22px; border: 1px solid var(--border-color); border-radius: 12px; }
+.decision-case { background: #f3fbfa; border-color: #c8e8e5; }
+.decision-case-title { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.decision-case-title h4 { margin-bottom: 0; }
+.decision-case-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin-bottom: 14px; }
+.decision-case-grid > div { display: flex; flex-direction: column; gap: 6px; padding: 13px 10px; border-radius: 8px; background: white; border: 1px solid #dbebea; }
+.decision-case-grid span { color: #596e82; font-size: .75rem; }
+.decision-case-grid strong { color: #12395a; font-size: .98rem; }
+.decision-results { background: #fff; }
+.decision-table-wrap { overflow-x: auto; margin: 16px 0 8px; }
+.decision-table { width: 100%; border-collapse: collapse; text-align: right; min-width: 465px; font-variant-numeric: tabular-nums; }
+.decision-table th, .decision-table td { padding: 10px 12px; border-bottom: 1px solid #e3edf2; }
+.decision-table thead th { background: #eef5f8; color: #17365d; font-weight: 800; }
+.decision-table th:first-child { text-align: left; }
+.decision-table tbody tr:hover { background: #f7fbfc; }
+.decision-table .decision-up { color: #087d61; font-weight: 750; }
+.decision-table .decision-down { color: #8a4d2d; font-weight: 750; }
+.decision-total th, .decision-total td { background: #e9f5f4; font-weight: 800; color: #12395a; }
+.decision-caveat { background: #fffcf3; border-color: #eadbaa; }
+@media (max-width: 850px) { .decision-steps { grid-template-columns: 1fr; } .decision-case-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 480px) { .decision-explainer { padding: 16px; } .decision-step, .decision-case, .decision-results, .decision-caveat { padding: 15px; } .decision-case-grid { grid-template-columns: 1fr; } }
