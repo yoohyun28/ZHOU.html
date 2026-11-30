@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P4 신선식품 수요 예측 및 스마트 발주 최적화 · 30초 Motion Effect</title>
+<title>P4 신선식품 수요 예측 및 스마트 발주 최적화 · 음성 완료형 Motion Effect</title>
 <style>
 :root{
   --navy:#1F3A5F; --blue:#2E86C1; --teal:#17A2B8; --red:#E74C3C; --orange:#F39C12;
@@ -80,7 +80,7 @@ button{font:inherit;color:inherit}
         <div id="veil" role="button" tabindex="0" aria-label="재생 시작">
           <div class="play"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l15-8.5z" fill="#fff"/></svg></div>
           <div class="vt" id="vtTitle">P4 신선식품 수요 예측<br>및 스마트 발주 최적화</div>
-          <div class="vs" id="vtSub">문제 설명 20초 + 해결 방향 10초 · 총 30초</div>
+          <div class="vs" id="vtSub">문제 설명 4장면 + 해결 방향 2장면 · 음성이 끝나면 다음 장면으로 이동</div>
         </div>
       </div>
     </div>
@@ -93,7 +93,7 @@ button{font:inherit;color:inherit}
           <div class="tick" style="left:16.666%"></div><div class="tick" style="left:33.333%"></div><div class="tick" style="left:50%"></div><div class="tick" style="left:66.666%"></div><div class="tick" style="left:83.333%"></div>
         </div>
       </div>
-      <div id="time">0.0 / 30.0초</div>
+      <div id="time">0.0초 경과 · 장면 1/6</div>
     </div>
     <div class="row">
       <button class="btn primary" id="bStart" title="처음부터 재생 (Enter)"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l15-8.5z" fill="currentColor"/></svg>시작</button>
@@ -104,7 +104,7 @@ button{font:inherit;color:inherit}
       <div class="row" id="scnRow" style="gap:8px"></div>
       <span class="grow"></span>
       <button class="btn on" id="bSound" title="음성 켜기/끄기 (M)">음성 켜짐</button>
-      <button class="btn" id="bRate" title="TTS 속도 방식">음성 속도: 장면에 맞춤</button>
+      <button class="btn" id="bRate" title="TTS 속도 방식 (자연 속도 권장)">음성 속도: 장면에 맞춤</button>
       <button class="btn" id="bFull" title="전체 화면 (F)">전체 화면</button>
     </div>
     <div class="row"><div id="chip"></div></div>
@@ -450,8 +450,8 @@ BUILDERS.forEach((b,i)=>{
 });
 
 let state = 'idle';           // idle | playing | paused | ended
-let elapsed = 0, lastTs = 0, raf = 0, curScene = -1, holdT = 0;
-let soundOn = true, waitMode = false;
+let elapsed = 0, actualElapsed = 0, lastTs = 0, raf = 0, curScene = -1, holdT = 0;
+let soundOn = true, waitMode = true;  // 기본값: 대사가 끝날 때까지 장면 유지
 
 /* ---------- 음성 ---------- */
 const files = new Array(N).fill(undefined);   // Audio | null | undefined(확인 중)
@@ -506,7 +506,7 @@ function speakTTS(i,my){
     const text = SCENES[i].narration;
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'ko-KR'; if (ttsVoice) u.voice = ttsVoice; u.pitch = 1.05;
-    // 장면(5초)에 맞춤: 자연 속도 약 6음절/초 가정, 최대 2배속. 자연 속도 모드는 1배속.
+    // 기본은 자연 속도 1배속이며, 5초가 지나도 말이 끝날 때까지 장면이 유지됨.
     u.rate = waitMode ? 1 : clamp((syllables(text)/6)/(DUR-.3), 1, 2);
     u.onstart = ()=>{ started = true; };
     u.onend = u.onerror = ()=>{ if (vToken===my) voiceBusy = false; };
@@ -554,7 +554,7 @@ function render(){
   // 진행 바
   const e = state==='idle' ? 0 : elapsed;
   $('#fill').style.width = (100*e/TOTAL)+'%';
-  $('#time').textContent = `${e.toFixed(1)} / ${TOTAL.toFixed(1)}초`;
+  $('#time').textContent = `${actualElapsed.toFixed(1)}초 경과 · 장면 ${i+1}/${N}`;
   $('#progress').setAttribute('aria-valuenow', e.toFixed(1));
 }
 function setUI(){
@@ -562,7 +562,7 @@ function setUI(){
   $('#bPause').disabled = (state==='idle' || state==='ended');
   $('#bPauseT').textContent = state==='paused' ? '계속 재생' : '일시정지';
   const vt = $('#vtTitle'), vs = $('#vtSub');
-  if (state==='idle'){ vt.innerHTML = 'P4 신선식품 수요 예측<br>및 스마트 발주 최적화'; vs.textContent = '문제 설명 20초 + 해결 방향 10초 · 총 30초'; }
+  if (state==='idle'){ vt.innerHTML = 'P4 신선식품 수요 예측<br>및 스마트 발주 최적화'; vs.textContent = '문제 설명 4장면 + 해결 방향 2장면 · 음성이 끝나면 다음 장면으로 이동'; }
   if (state==='paused'){ vt.innerHTML = '일시정지'; vs.textContent = '누르면 현재 장면 처음부터 다시 재생합니다'; }
   if (state==='ended'){ vt.innerHTML = '재생이 끝났습니다'; vs.textContent = '누르면 처음부터 다시 재생합니다'; }
 }
@@ -571,11 +571,12 @@ function setUI(){
 function loop(ts){
   raf = 0;
   if (state!=='playing') return;
-  const dt = Math.min(.1, Math.max(0,(ts-lastTs)/1000)); lastTs = ts;
+  const dt = Math.min(.1, Math.max(0,(ts-lastTs)/1000)); lastTs = ts; actualElapsed += dt;
   const idx = Math.min(N-1, Math.floor(elapsed/DUR + 1e-9));
   const local = elapsed - idx*DUR;
-  // 자연 속도 모드: 장면 끝에서 음성이 끝날 때까지 대기 (최대 12초)
-  if (waitMode && voiceBusy && local >= DUR-.03 && holdT < 12){
+  // 자연 속도 모드: 모든 대사를 끝까지 듣기 위해 5초 이후에도 장면 유지.
+  // 브라우저 오디오가 오류로 멈추는 예외에 한해서만 최대 45초 안전 상한을 둔다.
+  if (waitMode && voiceBusy && local >= DUR-.03 && holdT < 45){
     holdT += dt; elapsed = idx*DUR + DUR-.03;
   } else {
     holdT = 0;
@@ -593,7 +594,7 @@ function finish(){ state = 'ended'; stopVoice(); setUI(); render(); }
 /* ---------- 사용자 동작 ---------- */
 function playFrom(sec){
   if (raf){ cancelAnimationFrame(raf); raf = 0; }
-  elapsed = clamp(sec,0,TOTAL-.001); holdT = 0; state = 'playing';
+  elapsed = clamp(sec,0,TOTAL-.001); actualElapsed = 0; holdT = 0; state = 'playing';
   setUI(); render(); startVoice(Math.min(N-1,Math.floor(elapsed/DUR))); ensureLoop();
 }
 function doStart(){ playFrom(0); }
@@ -607,7 +608,7 @@ function doRestart(){
 }
 function doStop(){
   if (raf){ cancelAnimationFrame(raf); raf=0; }
-  stopVoice(); state='idle'; elapsed=0; holdT=0; curScene=-1; setUI(); render();
+  stopVoice(); state='idle'; elapsed=0; actualElapsed=0; holdT=0; curScene=-1; setUI(); render();
 }
 function jump(i){ playFrom(i*DUR); }
 
@@ -628,6 +629,7 @@ $('#bSound').onclick = ()=>{
   if (!soundOn) stopVoice(); else if (state==='playing') startVoice(Math.min(N-1,Math.floor(elapsed/DUR)));
   updateChip();
 };
+$('#bRate').textContent = '음성 속도: 자연 속도(장면 연장)';
 $('#bRate').onclick = ()=>{
   waitMode = !waitMode;
   $('#bRate').textContent = waitMode ? '음성 속도: 자연 속도(장면 연장)' : '음성 속도: 장면에 맞춤';
