@@ -14,10 +14,10 @@ const CHARTS_DATA = [
     badgeType: "obs",
     badgeText: "관측 실측",
     imgSrc: "./assets/images/figures/figure-01.png",
-    fallbackSrc: "./charts/01_카테고리별_폐기율_품절률.png",
+    fallbackSrc: "./assets/images/figures/figure-01.png",
     unit: "비율 (%)",
     source: "교수자 제공 가상 데이터 (2026.01~06, 10,860행)",
-    description: "전체 평균 폐기율은 9.79%, 품절률은 2.38%로 관측되었습니다. 유통기한이 짧은 신선 채소 및 과일 카테고리에서 상대적으로 높은 폐기율이 집중되는 구조를 보입니다."
+    description: "2026년 1~6월 가상 운영 데이터에서 전체 폐기율은 9.79%, 품절률은 2.38%입니다. 폐기율은 수산(11.95%), 채소(10.94%), 정육(10.77%) 순으로 높았고, 품절률은 간편식(4.83%)이 가장 높았습니다."
   },
   {
     id: 2,
@@ -28,10 +28,10 @@ const CHARTS_DATA = [
     badgeType: "obs",
     badgeText: "관측 실측",
     imgSrc: "./assets/images/figures/figure-02.png",
-    fallbackSrc: "./charts/02_카테고리별_경제적_손실.png",
-    unit: "금액 (원)",
+    fallbackSrc: "./assets/images/figures/figure-02.png",
+    unit: "금액 (백만원)",
     source: "과거 실측 폐기원가 및 품절 기회손실 집계",
-    description: "관측 기간 동안 확인된 총 경제적 손실은 약 12.52억 원입니다. 폐기 원가 손실이 품절 기회손실보다 더 큰 비중을 차지하여, 폐기 감소가 수익성 개선의 최우선 과제임을 시사합니다."
+    description: "가상 운영 데이터 기준 총 경제적 손실은 약 12.52억 원(폐기 손실 약 10.87억 원, 품절 기회 손실 약 1.65억 원)입니다. 정육과 수산이 손실액의 약 63.0%를 차지하여 금액 기준 우선 관리 대상입니다."
   },
   {
     id: 3,
@@ -42,10 +42,10 @@ const CHARTS_DATA = [
     badgeType: "obs",
     badgeText: "관측 실측",
     imgSrc: "./assets/images/figures/figure-03.png",
-    fallbackSrc: "./charts/03_센터별_카테고리_손실_히트맵.png",
-    unit: "손실액 밀도 (원)",
-    source: "수도권/영남권 센터별 카테고리 교차 집계",
-    description: "수도권 센터와 영남권 센터 간의 카테고리별 손실 비중을 교차 분석한 결과, 물동량이 큰 수도권 센터에서 신선 채소 및 육류의 절대 손실 규모가 두드러지게 나타났습니다."
+    fallbackSrc: "./assets/images/figures/figure-03.png",
+    unit: "총 경제적 손실 (백만원)",
+    source: "FC_대구·FC_이천 센터별 카테고리 교차 집계",
+    description: "FC_대구와 FC_이천의 카테고리별 경제적 손실을 비교했습니다. FC_이천의 총손실이 더 크며, 두 센터 모두 정육과 수산에 손실이 집중되었습니다."
   },
   {
     id: 4,
@@ -56,10 +56,10 @@ const CHARTS_DATA = [
     badgeType: "obs",
     badgeText: "기존 시스템",
     imgSrc: "./assets/images/figures/figure-04.png",
-    fallbackSrc: "./charts/04_프로모션_명절별_예측오차.png",
+    fallbackSrc: "./assets/images/figures/figure-04.png",
     unit: "WAPE (%)",
     source: "기존 룰 기반(+12% 일괄 가산) 시스템 오차",
-    description: "기존 시스템은 평시 대비 대규모 프로모션이나 명절 연휴 기간에 급격한 예측 오차 폭증을 보였습니다. 정적인 가산 룰이 비정형 수요 변동성을 흡수하지 못하는 한계를 입증합니다."
+    description: "기존 시스템의 WAPE는 평시 17.22%, 프로모션만 있는 경우 23.51%, 명절만 있는 경우 27.26%, 두 이벤트가 겹치면 45.52%였습니다. 일괄 12% 가산 규칙은 이벤트 구간 수요 변화를 충분히 보완하지 못했습니다."
   },
   {
     id: 5,
@@ -70,10 +70,10 @@ const CHARTS_DATA = [
     badgeType: "obs",
     badgeText: "기존 시스템",
     imgSrc: "./assets/images/figures/figure-05.png",
-    fallbackSrc: "./charts/05_기존_시스템_예측_편향.png",
-    unit: "오차 분포 (수량)",
-    source: "기존 시스템 예측치 - 실제 수요 차이",
-    description: "예측 편향이 지속적으로 양(+)의 영역에 치우쳐 있어 상시적 과잉 발주가 발생하고 있었습니다. 이로 인해 만성적 미판매 재고 누적 및 유통기한 초과 폐기가 유발되었습니다."
+    fallbackSrc: "./assets/images/figures/figure-05.png",
+    unit: "Bias (%)",
+    source: "02_forecast_diagnostics.csv, Bias = (예측−실제)/실제 수요 합계",
+    description: "기존 시스템 예측의 전체 Bias는 −2.92%로 수요를 다소 과소 예측했습니다. 카테고리별로 간편식(−6.36%)과 과일(−6.07%)의 과소 예측이 두드러집니다. 예측 편향과 실제 발주량은 일괄 12% 가산 규칙을 구분하여 해석해야 합니다."
   },
   {
     id: 6,
@@ -84,10 +84,10 @@ const CHARTS_DATA = [
     badgeType: "sim",
     badgeText: "AI 모델 검증",
     imgSrc: "./assets/images/figures/figure-06.png",
-    fallbackSrc: "./charts/06_예측모델_성능비교.png",
+    fallbackSrc: "./assets/images/figures/figure-06.png",
     unit: "WAPE (%) / MAE (개)",
     source: "6월 테스트셋 (WAPE/MAE 단위 상이 주의)",
-    description: "HistGradientBoosting, LightGBM, Random Forest 등을 비교한 결과, 기온 변수를 제외한 HistGBM 모델이 6월 WAPE 12.75%를 기록하여 기존 18.66% 대비 5.91%p 오차를 획기적으로 개선했습니다."
+    description: "기존 시스템 예측, SKU·센터·요일 평균, 기온 포함 HistGBM, 기온 제외 HistGBM을 비교했습니다. 5월 검증 WAPE로 선택한 기온 제외 HistGBM의 6월 테스트 WAPE는 12.75%로 기존 시스템(18.66%)보다 5.91%p 낮았습니다."
   },
   {
     id: 7,
@@ -98,10 +98,10 @@ const CHARTS_DATA = [
     badgeType: "sim",
     badgeText: "AI 모델 검증",
     imgSrc: "./assets/images/figures/figure-07.png",
-    fallbackSrc: "./charts/07_일별_실제수요와_예측.png",
+    fallbackSrc: "./assets/images/figures/figure-07.png",
     unit: "일별 수요량 (개)",
-    source: "선택 AI 모델 (HistGBM) 6월 검증 결과",
-    description: "요일별 주기성과 이벤트 변동 구간에서 AI 모델이 실제 수요의 피크와 저점을 정밀하게 추종함을 확인할 수 있습니다."
+    source: "선택 AI 모델(HistGBM) 6월 테스트셋 결과",
+    description: "FC_이천 SKU001의 2026년 6월 일별 실제 수요와 선택 모델 예측을 비교한 예시입니다. 실제 수요 흐름을 기존 시스템보다 가깝게 따라가지만 일부 날짜에서는 과대 예측이 나타납니다. 단일 SKU 사례이므로 전체 성능으로 일반화할 수 없습니다."
   },
   {
     id: 8,
@@ -112,10 +112,10 @@ const CHARTS_DATA = [
     badgeType: "sim",
     badgeText: "최적화 모델",
     imgSrc: "./assets/images/figures/figure-08.png",
-    fallbackSrc: "./charts/08_Newsvendor_발주량_비교.png",
+    fallbackSrc: "./assets/images/figures/figure-08.png",
     unit: "발주 수량 (개)",
     source: "검증 구간 잔차 분포 및 마진·원가 한계 비용",
-    description: "과잉 비용(Co: 폐기원가)과 부족 비용(Cu: 품절기회손실)의 임계확률(Critical Fractile)에 따라 SKU별 마진과 잔차 분포를 결합하여 최적 안전 재고 발주량을 산출했습니다."
+    description: "SKU별 원가와 마진으로 Newsvendor 임계비율을 산정하고, 5월 검증셋의 표본 외 잔차 분위수를 6월 예측값에 적용하여 권장 발주량을 계산했습니다. 그림은 FC_이천 SKU001의 예시이며, 서비스 수준 제약 없이 계산한 결과입니다."
   },
   {
     id: 9,
@@ -126,8 +126,8 @@ const CHARTS_DATA = [
     badgeType: "sim",
     badgeText: "단일기간 모의",
     imgSrc: "./assets/images/figures/figure-09.png",
-    fallbackSrc: "./charts/09_정책별_손실과_이익_비교.png",
-    unit: "변화율 (%) / 금액",
+    fallbackSrc: "./assets/images/figures/figure-09.png",
+    unit: "손실·모의 순이익 (백만원)",
     source: "6월 단일기간 모의평가 시뮬레이션",
     description: "정책 B 적용 시 단일기간 시뮬레이션에서 미판매 잔량이 63.6% 감소하고 모의 순이익이 15.24% 증가했습니다. 반면 품절 수량이 14.7% 증가하는 상충관계(Trade-off)가 관측되어 제약형 발주의 보완이 필요함을 확인했습니다."
   },
@@ -140,10 +140,10 @@ const CHARTS_DATA = [
     badgeType: "poc",
     badgeText: "가정 기반 PoC",
     imgSrc: "./assets/images/figures/figure-10.png",
-    fallbackSrc: "./charts/10_동적할인_민감도.png",
-    unit: "회수율 / 매출 변화 (%)",
+    fallbackSrc: "./assets/images/figures/figure-10.png",
+    unit: "모의 이익 (백만원)",
     source: "잔여일수별 할인율·전환율 가정 기반 시뮬레이션",
-    description: "유통기한 D-2일 15%, D-1일 30%, 당일 50%의 단계별 동적 할인을 가정한 PoC 분석입니다. 가격 탄력성과 구매 전환율 민감도에 따라 폐기 잔량을 40~60% 추가 감축할 수 있음을 모의 검증했습니다."
+    description: "정책 B의 모의 미판매 잔량을 대상으로 할인율 20%·35%, 가정 전환율 25%·50%·75%, 할인 매출 대비 처리비용 5%를 적용한 민감도 분석입니다. 정책 B 대비 모의 이익 변화(+2.02~7.46%)는 가정에서 계산한 값이며, 실제 할인 효과나 폐기 감소로 검증된 결과가 아닙니다."
   }
 ];
 
